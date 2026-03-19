@@ -1,6 +1,6 @@
 import { createBrowserRouter,type RouteObject  } from "react-router-dom";
-import Home from "../Assignment1/Home";
-import About from "../Assignment1/About";
+import Home from "./Pages/Home";
+import About from "./Pages/About";
 const router: RouteObject[] = [
   {
     path: "/",

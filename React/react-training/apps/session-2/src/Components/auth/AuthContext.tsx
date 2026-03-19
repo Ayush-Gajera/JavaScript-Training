@@ -9,6 +9,7 @@ interface AuthContextType {
   isAuthenticated: boolean;
   isLoading: boolean;
   login: (role: Role) => void;
+  logout: () => void;
 }
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -27,13 +28,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }, 2000);
   }
 
+  function logout() {
+    setUser(null);
+    setIsAuthenticated(false);
+  }
+
   return <>
   <AuthContext.Provider
   value={{
     user,
     isAuthenticated,
     isLoading,
-    login
+    login,
+    logout
   }}>
   {children}
   </AuthContext.Provider>
@@ -42,7 +49,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 export function useAuth() {
   const context = useContext(AuthContext);
   if (!context) {
-    throw new Error("useAuth must be used inside AuthProvider");
+    throw new Error("use inside AuthProvider");
   }
 
   return context;

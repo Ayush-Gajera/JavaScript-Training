@@ -1,4 +1,4 @@
-import { useAuth } from "../Assignment2/AuthContext";
+import { useAuth } from "../auth/AuthContext";
 
 export default function Dashboard() {
   const { user } = useAuth();

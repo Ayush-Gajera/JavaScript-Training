@@ -18,17 +18,14 @@ function counterReducer(
       return state;
   }
 }
-
-
-
 export default function HooksDemo() {
   const inputRef = useRef<HTMLInputElement>(null);
   const [counter, dispatchCounter] = useReducer(counterReducer, { count: 0 });
   return (
     <div>
       <h1>Hooks Demo</h1>
-      <h2>useRef — Focus Input</h2>
-      <input ref={inputRef} placeholder="Click the button to focus me" />
+      <h2>useRef Focus Input</h2>
+      <input ref={inputRef} placeholder="click button to focus" />
       <button onClick={() => inputRef.current?.focus()}>Focus Input</button>
       <h2>useReducer — Counter</h2>
       <p>{counter.count}</p>
